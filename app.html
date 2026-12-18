@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MegaMart - Premium Online Shopping</title>
+<style>
+:root{
+ --bg:#f5f4ff;--card:#fff;--text:#22213b;--muted:#77758c;
+ --purple:#7048ff;--pink:#ff4f9a;--border:#e9e6f5;
+ --shadow:0 8px 28px #35207812;
+}
+.dark{
+ --bg:#111120;--card:#202035;--text:#fff;--muted:#b6b4c9;
+ --border:#393850;--shadow:0 8px 28px #0004;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);transition:.3s}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.promo{background:linear-gradient(90deg,#5d36ed,#d23bb5,#ff6585);color:white;text-align:center;padding:11px;font-size:13px}
+header{position:sticky;top:0;z-index:20;background:var(--card);padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:var(--shadow)}
+.logo{font-size:27px;font-weight:900;color:var(--purple);white-space:nowrap}
+.logo span{color:var(--pink)}
+.search{display:flex;flex:1;max-width:490px;background:var(--bg);border:1px solid var(--border);border-radius:30px;overflow:hidden}
+.search input{border:0;outline:0;padding:13px 18px;background:transparent;color:var(--text);width:100%;min-width:0}
+.search button{background:var(--purple);color:white;padding:0 19px}
+.actions{display:flex;gap:9px}
+.iconbtn{position:relative;background:var(--bg);color:var(--text);padding:11px;border-radius:12px;font-size:19px}
+.count{position:absolute;top:-6px;right:-5px;background:var(--pink);color:white;border-radius:20px;padding:3px 6px;font-size:10px}
+.hero{margin:25px 5%;min-height:360px;border-radius:25px;padding:55px 7%;color:white;background:linear-gradient(115deg,#4223b7,#8a35dc,#f34e9b);display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}
+.hero:before,.hero:after{content:"";position:absolute;border:35px solid #ffffff18;border-radius:50%;width:220px;height:220px;right:13%;top:-120px;animation:rotate 16s linear infinite}
+.hero:after{right:0;top:auto;bottom:-180px;width:330px;height:330px}
+.hero-content{z-index:2;max-width:570px}
+.hero small{letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(35px,5vw,62px);line-height:1.12;margin:18px 0}
+.hero p{line-height:1.7;color:#eee3ff}
+.hero button{background:white;color:#6635db;border-radius:30px;padding:15px 26px;font-weight:bold;margin-top:22px;transition:.3s}
+.hero button:hover{transform:scale(1.08)}
+.hero-emoji{font-size:clamp(80px,12vw,155px);z-index:2;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px) rotate(5deg)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.section{padding:20px 5%;margin-bottom:15px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.heading h2{font-size:27px}
+.categories{display:grid;grid-template-columns:repeat(7,1fr);gap:13px}
+.category{background:var(--card);border:2px solid transparent;border-radius:16px;text-align:center;padding:19px 5px;box-shadow:var(--shadow);cursor:pointer;transition:.3s}
+.category:hover,.category.active{transform:translateY(-5px);border-color:var(--purple)}
+.category div{font-size:34px;margin-bottom:9px}
+.category p{font-size:12px;font-weight:bold}
+.offer{margin:20px 5%;padding:30px 35px;border-radius:20px;background:linear-gradient(110deg,#ff568e,#ff9b45);color:white;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.offer h2{font-size:27px;margin-bottom:8px}
+.offer button{background:white;color:#ec4c86;padding:13px 22px;border-radius:25px;font-weight:bold}
+.tools{display:flex;gap:9px;flex-wrap:wrap}
+.tools select{padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.product{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:.3s;animation:fade .5s;min-width:0}
+.product:hover{transform:translateY(-7px);box-shadow:0 14px 35px #7048ff25}
+.picture{height:225px;position:relative;overflow:hidden;background:#eee}
+.picture img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.product:hover .picture img{transform:scale(1.1)}
+.sale{position:absolute;top:12px;left:12px;background:#ff488d;color:white;padding:7px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.heart{position:absolute;right:12px;top:12px;background:white;color:#ff3d85;border-radius:50%;width:36px;height:36px;font-size:19px;box-shadow:0 3px 10px #0002}
+.info{padding:15px}
+.info h3{font-size:16px;margin-bottom:8px}
+.rating{color:#f5a500;font-size:13px;margin-bottom:10px}
+.price{color:var(--purple);font-size:19px;font-weight:bold}
+.old{color:var(--muted);text-decoration:line-through;font-size:12px;margin-left:7px}
+.add,.view{width:100%;padding:12px;border-radius:10px;margin-top:12px;font-weight:bold;transition:.25s}
+.add{color:white;background:linear-gradient(90deg,#7048ff,#c340c7)}
+.view{background:var(--bg);color:var(--text);margin-top:7px}
+.add:hover,.view:hover{transform:scale(1.03);filter:brightness(1.08)}
+.empty{grid-column:1/-1;text-align:center;padding:55px;color:var(--muted)}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:25px 5%}
+.benefit{background:var(--card);border-radius:15px;padding:22px 10px;text-align:center;box-shadow:var(--shadow)}
+.benefit div{font-size:30px;margin-bottom:10px}
+.benefit h3{font-size:15px;margin-bottom:7px}
+.benefit p{font-size:12px;color:var(--muted)}
+footer{background:#19152d;color:white;padding:45px 5%;margin-top:35px}
+.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h3{color:#ff8cbe;margin-bottom:14px}
+footer p{color:#c6c2d6;line-height:2;font-size:14px}
+footer .footlogo{font-size:28px;font-weight:bold;margin-bottom:15px}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:50;align-items:center;justify-content:center;padding:15px}
+.overlay.show{display:flex}
+.modal{background:var(--card);color:var(--text);width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:24px;border-radius:20px;animation:fade .3s}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{background:var(--bg);color:var(--text);border-radius:8px;padding:9px 13px}
+.cartrow{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--border)}
+.cartrow img{width:78px;height:78px;object-fit:cover;border-radius:10px}
+.cartdetail{flex:1;min-width:0}
+.cartdetail p{color:var(--purple);font-weight:bold;margin:8px 0}
+.quantity{display:flex;align-items:center;gap:12px}
+.quantity button{background:var(--bg);color:var(--text);padding:6px 11px;border-radius:6px}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:bold;padding:20px 0}
+.checkout{width:100%;background:linear-gradient(90deg,#7048ff,#d33ca6);color:white;padding:15px;border-radius:12px;font-weight:bold}
+.field{display:block;width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin:8px 0 15px}
+.gallerymain{width:100%;height:270px;object-fit:cover;border-radius:13px}
+.thumbs{display:flex;gap:8px;margin:12px 0}
+.thumbs img{width:65px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.thumbs img.active{border-color:var(--purple)}
+.toast{position:fixed;bottom:25px;right:20px;background:#25203f;color:white;padding:15px 22px;border-radius:12px;z-index:100;opacity:0;transform:translateY(15px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:600px){
+ header{flex-wrap:wrap;padding:12px 4%}.logo{font-size:22px}.search{order:3;flex-basis:100%;max-width:none}
+ .hero{margin:15px 4%;padding:35px 6%;min-height:290px}.hero-emoji{font-size:75px}
+ .section{padding:15px 4%}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .picture{height:155px}.info{padding:10px}.info h3{font-size:14px}
+ .categories{grid-template-columns:repeat(4,1fr);gap:7px}.category{padding:12px 3px}.category div{font-size:25px}
+ .offer{margin:15px 4%;padding:20px}.offer h2{font-size:19px}
+ .benefits{grid-template-columns:repeat(2,1fr)}.footergrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="promo">🎉 MEGAMART FESTIVAL SALE | UP TO 50% OFF | FREE DELIVERY ABOVE ₹999</div>
+
+<header>
+ <div class="logo">Mega<span>Mart.</span></div>
+ <div class="search">
+  <input id="search" placeholder="Search fashion, electronics, shoes..." oninput="render()">
+  <button onclick="render()">🔍</button>
+ </div>
+ <div class="actions">
+  <button class="iconbtn" onclick="theme()">🌙</button>
+  <button class="iconbtn" onclick="wishlistPage()">♡<span class="count" id="wc">0</span></button>
+  <button class="iconbtn" onclick="openCart()">🛒<span class="count" id="cc">0</span></button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <small>WELCOME TO MEGAMART</small>
+  <h1>Shop Smart.<br>Live Better.</h1>
+  <p>Discover the latest fashion, electronics, lifestyle products and amazing deals at one place.</p>
+  <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE PRODUCTS →</button>
+ </div>
+ <div class="hero-emoji">🛍️</div>
+</section>
+
+<section class="section">
+ <div class="heading"><h2>✨ Shop by Category</h2></div>
+ <div class="categories" id="categories">
+  <div class="category active" onclick="filterCat('All',this)"><div>🌟</div><p>All</p></div>
+  <div class="category" onclick="filterCat('Fashion',this)"><div>👕</div><p>Fashion</p></div>
+  <div class="category" onclick="filterCat('Electronics',this)"><div>🎧</div><p>Electronics</p></div>
+  <div class="category" onclick="filterCat('Shoes',this)"><div>👟</div><p>Shoes</p></div>
+  <div class="category" onclick="filterCat('Accessories',this)"><div>⌚</div><p>Accessories</p></div>
+  <div class="category" onclick="filterCat('Home',this)"><div>🏠</div><p>Home</p></div>
+  <div class="category" onclick="filterCat('Beauty',this)"><div>💄</div><p>Beauty</p></div>
+ </div>
+</section>
+
+<div class="offer">
+ <div><h2>🔥 Mega Shopping Festival!</h2><p>Unbelievable prices. Limited-time offers.</p></div>
+ <button onclick="filterCat('All',document.querySelector('.category'))">Shop Deals →</button>
+</div>
+
+<section class="section" id="shop">
+ <div class="heading">
+  <h2>🛍️ Our Products</h2>
+  <div class="tools">
+   <select id="sort" onchange="render()">
+    <option value="default">Featured</option>
+    <option value="low">Price: Low to High</option>
+    <option value="high">Price: High to Low</option>
+    <option value="rating">Top Rated</option>
+   </select>
+  </div>
+ </div>
+ <div class="products" id="products"></div>
+</section>
+
+<section class="benefits">
+ <div class="benefit"><div>🚚</div><h3>Fast Delivery</h3><p>Quick doorstep delivery</p></div>
+ <div class="benefit"><div>🔒</div><h3>Secure Shopping</h3><p>Safe shopping experience</p></div>
+ <div class="benefit"><div>💎</div><h3>Best Quality</h3><p>Quality products</p></div>
+ <div class="benefit"><div>💬</div><h3>24/7 Support</h3><p>Customer assistance</p></div>
+</section>
+
+<footer>
+ <div class="footergrid">
+  <div><div class="footlogo">Mega<span style="color:#ff75b1">Mart.</span></div>
+   <p>Your one-stop destination for shopping. Discover amazing products and enjoy a wonderful shopping experience.</p></div>
+  <div><h3>Quick Links</h3><p onclick="window.scrollTo({top:0,behavior:'smooth'})">Home</p><p onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Products</p><p onclick="wishlistPage()">Wishlist</p></div>
+  <div><h3>Contact Us</h3><p>📧 support@megamart.example</p><p>📞 +91 98765 43210</p><p>📍 India</p></div>
+ </div>
+ <p style="text-align:center;margin-top:30px">© 2026 MegaMart | Demo Shopping Website</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- CART -->
+<div class="overlay" id="cartModal" onclick="outside(event,'cartModal')">
+ <div class="modal">
+  <div class="modalhead"><h2>🛒 Shopping Cart</h2><button class="close" onclick="close('cartModal')">✕</button></div>
+  <div id="cartItems"></div>
+  <div class="total"><span>Total</span><span id="total">₹0</span></div>
+  <button class="checkout" id="checkoutBtn" onclick="checkout()">Proceed to Checkout →</button>
+ </div>
+</div>
+
+<!-- PRODUCT VIEW -->
+<div class="overlay" id="productModal" onclick="outside(event,'productModal')">
+ <div class="modal">
+  <div class="modalhead"><h2>Product Details</h2><button class="close" onclick="close('productModal')">✕</button></div>
+  <div id="productDetails"></div>
+ </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="overlay" id="checkoutModal">
+ <div class="modal">
+  <div class="modalhead"><h2>📦 Checkout</h2><button class="close" onclick="close('checkoutModal')">✕</button></div>
+  <form id="checkoutForm">
+   <label>Full Name</label><input class="field" name="name" required placeholder="Enter your name">
+   <label>Email</label><input class="field" type="email" name="email" required placeholder="Email address">
+   <label>Phone</label><input class="field" type="tel" name="phone" pattern="[0-9]{10}" required placeholder="10 digit number">
+   <label>Delivery Address</label><textarea class="field" name="address" required placeholder="Full address"></textarea>
+   <label>Payment Method</label>
+   <select class="field" name="payment"><option>Cash on Delivery</option><option>UPI Demo</option><option>Card Demo</option></select>
+   <button class="checkout" type="submit">Place Order</button>
+  </form>
+ </div>
+</div>
+
+<script>
+const photo=(id)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
+
+const products=[
+{id:1,name:"Premium Headphones",cat:"Electronics",price:1499,old:2499,rating:4.8,tag:"BEST SELLER",imgs:[photo("photo-1505740420928-5e560c06d30e"),photo("photo-1546435770-a3e426bf472b")]},
+{id:2,name:"Luxury Smart Watch",cat:"Accessories",price:1999,old:2999,rating:4.7,tag:"HOT",imgs:[photo("photo-1523275335684-37898b6baf30"),photo("photo-1508685096489-7aacd43bd3b1")]},
+{id:3,name:"Red Sports Sneakers",cat:"Shoes",price:2299,old:3499,rating:4.6,tag:"SALE",imgs:[photo("photo-1542291026-7eec264c27ff"),photo("photo-1460353581641-37baddab0fa2")]},
+{id:4,name:"Classic Cotton T-Shirt",cat:"Fashion",price:599,old:999,rating:4.5,tag:"POPULAR",imgs:[photo("photo-1521572163474-6864f9cf17ab"),photo("photo-1503341504253-dff4815485f1")]},
+{id:5,name:"Professional Camera",cat:"Electronics",price:8999,old:11999,rating:4.9,tag:"PREMIUM",imgs:[photo("photo-1516035069371-29a1b244cc32"),photo("photo-1502920917128-1aa500764cbd")]},
+{id:6,name:"Travel Backpack",cat:"Accessories",price:1199,old:1799,rating:4.4,tag:"TRENDING",imgs:[photo("photo-1553062407-98eeb64c6a62"),photo("photo-1622560480654-d96214fdc887")]},
+{id:7,name:"Designer Sunglasses",cat:"Accessories",price:799,old:1299,rating:4.3,tag:"SALE",imgs:[photo("photo-1511499767150-a48a237f0083"),photo("photo-1517841905240-472988babdf9")]},
+{id:8,name:"Gaming Controller",cat:"Electronics",price:1799,old:2499,rating:4.8,tag:"GAMING",imgs:[photo("photo-1600080972464-8e5f35f63d08"),photo("photo-1592840496694-26d035b52b48")]},
+{id:9,name:"Fashion Jacket",cat:"Fashion",price:1899,old:2799,rating:4.6,tag:"NEW",imgs:[photo("photo-1551028719-00167b16eac5"),photo("photo-1544923246-77307dd654cb")]},
+{id:10,name:"Wireless Speaker",cat:"Electronics",price:1299,old:1999,rating:4.5,tag:"HOT",imgs:[photo("photo-1608043152269-423dbba4e7e1"),photo("photo-1589003077984-894e133dabab")]},
+{id:11,name:"Leather Wallet",cat:"Accessories",price:699,old:1099,rating:4.2,tag:"SALE",imgs:[photo("photo-1627123424574-724758594e93"),photo("photo-1622560480654-d96214fdc887")]},
+{id:12,name:"Running Shoes",cat:"Shoes",price:1599,old:2299,rating:4.7,tag:"POPULAR",imgs:[photo("photo-1460353581641-37baddab0fa2"),photo("photo-1495555961986-6d4c1ecb7be3")]},
+{id:13,name:"Modern Table Lamp",cat:"Home",price:999,old:1499,rating:4.5,tag:"HOME",imgs:[photo("photo-1507473885765-e6ed057f782c"),photo("photo-1507473885765-e6ed057f782c")]},
+{id:14,name:"Coffee Maker",cat:"Home",price:2499,old:3499,rating:4.8,tag:"SPECIAL",imgs:[photo("photo-1495474472287-4d71bcdd2085"),photo("photo-1442512595331-e89e73853f31")]},
+{id:15,name:"Soft Sofa Cushion",cat:"Home",price:499,old:799,rating:4.1,tag:"SALE",imgs:[photo("photo-1584100936595-c0654b55a2e2"),photo("photo-1616486338812-3dadae4b4ace")]},
+{id:16,name:"Wireless Earbuds",cat:"Electronics",price:999,old:1699,rating:4.6,tag:"TRENDING",imgs:[photo("photo-1590658268037-6bf12165a8df"),photo("photo-1606220945770-b5b6c2c55bf1")]},
+{id:17,name:"Denim Jeans",cat:"Fashion",price:1299,old:1899,rating:4.5,tag:"NEW",imgs:[photo("photo-1542272604-787c3835535d"),photo("photo-1541099649105-f69ad21f3246")]},
+{id:18,name:"Elegant Handbag",cat:"Fashion",price:1799,old:2599,rating:4.7,tag:"PREMIUM",imgs:[photo("photo-1584917865442-de89df76afd3"),photo("photo-1590874103328-eac38a683ce7")]},
+{id:19,name:"Fitness Dumbbells",cat:"Home",price:899,old:1299,rating:4.4,tag:"FITNESS",imgs:[photo("photo-1583454110551-21f2fa2afe61"),photo("photo-1517836357463-d25dfeac3438")]},
+{id:20,name:"Gaming Keyboard",cat:"Electronics",price:2199,old:3299,rating:4.9,tag:"GAMING",imgs:[photo("photo-1587829741301-dc798b83add3"),photo("photo-1595225476474-87563907a212")]},
+{id:21,name:"Classic Sneakers",cat:"Shoes",price:1899,old:2699,rating:4.6,tag:"NEW",imgs:[photo("photo-1495555961986-6d4c1ecb7be3"),photo("photo-1542291026-7eec264c27ff")]},
+{id:22,name:"Luxury Wrist Watch",cat:"Accessories",price:2799,old:3999,rating:4.8,tag:"PREMIUM",imgs:[photo("photo-1524805444758-089113d48a6d"),photo("photo-1523275335684-37898b6baf30")]},
+{id:23,name:"Cotton Hoodie",cat:"Fashion",price:999,old:1599,rating:4.5,tag:"TRENDING",imgs:[photo("photo-1556821840-3a63f95609a7"),photo("photo-1578681994506-b8f463449011")]},
+{id:24,name:"Beauty Skincare Set",cat:"Beauty",price:699,old:1099,rating:4.6,tag:"BEAUTY",imgs:[photo("photo-1608248543803-ba4f8c70ae0b"),photo("photo-1556229010-6c3f2c9ca5f8")]}
+];
+
+let cart=JSON.parse(localStorage.getItem("megaCart")||"[]");
+let wishes=JSON.parse(localStorage.getItem("megaWish")||"[]");
+let category="All";
+
+function money(n){return "₹"+n.toLocaleString("en-IN")}
+function persist(){
+ localStorage.setItem("megaCart",JSON.stringify(cart));
+ localStorage.setItem("megaWish",JSON.stringify(wishes));
+ counts();
+}
+function counts(){
+ document.getElementById("cc").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("wc").textContent=wishes.length;
+}
+function notify(msg){
+ let el=document.getElementById("toast");
+ el.textContent=msg;el.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.classList.remove("show"),2200);
+}
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>(category==="All"||p.cat===category)&&
+ (p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
+ let sort=document.getElementById("sort").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);
+ let html=list.map(p=>`
+ <article class="product">
+  <div class="picture">
+   <img src="${p.imgs[0]}" alt="${p.name}" loading="lazy"
+   onerror="this.src='https://placehold.co/600x500?text=Product+Image'">
+   <span class="sale">${p.tag}</span>
+   <button class="heart" onclick="toggleWish(${p.id})">${wishes.includes(p.id)?"♥":"♡"}</button>
+  </div>
+  <div class="info">
+   <h3>${p.name}</h3>
+   <div class="rating">★★★★★ <span style="color:var(--muted)"> ${p.rating}/5</span></div>
+   <div><span class="price">${money(p.price)}</span><span class="old">${money(p.old)}</span></div>
+   <button class="add" onclick="addCart(${p.id})">🛒 Add to Cart</button>
+   <button class="view" onclick="quickView(${p.id})">👁 View Product</button>
+  </div>
+ </article>`).join("");
+ document.getElementById("products").innerHTML=html||'<div class="empty">😕 No products found. Try another search.</div>';
+}
+function filterCat(c,el){
+ category=c;
+ document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+ if(el)el.classList.add("active");
+ render();
+ document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+function addCart(id){
+ let x=cart.find(i=>i.id===id);
+ if(x)x.qty++;else cart.push({id,qty:1});
+ persist();notify("🎉 Added to cart!");
+}
+function toggleWish(id){
+ wishes=wishes.includes(id)?wishes.filter(x=>x!==id):[...wishes,id];
+ persist();render();notify("❤️ Wishlist updated!");
+}
+function open(id){document.getElementById(id).classList.add("show")}
+function close(id){document.getElementById(id).classList.remove("show")}
+function outside(e,id){if(e.target.id===id)close(id)}
+function theme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("megaTheme",document.body.classList.contains("dark")?"dark":"light");
+ document.querySelector(".actions button").textContent=document.body.classList.contains("dark")?"☀️":"🌙";
+}
+if(localStorage.getItem("megaTheme")==="dark"){
+ document.body.classList.add("dark");
+ document.querySelector(".actions button").textContent="☀️";
+}
+function openCart(){renderCart();open("cartModal")}
+function renderCart(){
+ let box=document.getElementById("cartItems");
+ box.innerHTML=cart.length?cart.map(x=>{
+  let p=products.find(y=>y.id===x.id);if(!p)return "";
+  return `<div class="cartrow">
+   <img src="${p.imgs[0]}">
+   <div class="cartdetail"><b>${p.name}</b><p>${money(p.price)}</p>
+    <div class="quantity">
+     <button onclick="changeQty(${p.id},-1)">−</button>${x.qty}
+     <button onclick="changeQty(${p.id},1)">+</button>
+     <button onclick="removeItem(${p.id})">🗑️</button>
+    </div>
+   </div>
+  </div>`;
+ }).join(""):'<div class="empty">🛒 Your cart is empty!</div>';
+ let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+ document.getElementById("total").textContent=money(total);
+ document.getElementById("checkoutBtn").disabled=!cart.length;
+}
+function changeQty(id,n){
+ let x=cart.find(p=>p.id===id);if(!x)return;
+ x.qty+=n;if(x.qty<=0)cart=cart.filter(p=>p.id!==id);
+ persist();renderCart();
+}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);persist();renderCart();notify("Product removed")}
+function quickView(id){
+ let p=products.find(x=>x.id===id);
+ let gallery=p.imgs.map((img,i)=>`<img class="${i===0?"active":""}" src="${img}" onclick="changeGallery('${img}',this)">`).join("");
+ document.getElementById("productDetails").innerHTML=`
+ <img class="gallerymain" id="mainGallery" src="${p.imgs[0]}">
+ <div class="thumbs">${gallery}</div>
+ <h2 style="margin:15px 0">${p.name}</h2>
+ <p>${p.cat} | ⭐ ${p.rating}/5</p>
+ <h2 style="color:var(--purple);margin:12px 0">${money(p.price)} <small style="font-size:14px;color:var(--muted);text-decoration:line-through">${money(p.old)}</small></h2>
+ <p style="line-height:1.7;color:var(--muted)">Discover quality and style with this amazing MegaMart product. Perfect for your everyday lifestyle.</p>
+ <button class="add" onclick="addCart(${p.id});close('productModal')">🛒 Add to Cart</button>`;
+ open("productModal");
+}
+function changeGallery(src,el){
+ document.getElementById("mainGallery").src=src;
+ document.querySelectorAll(".thumbs img").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+}
+function wishlistPage(){
+ let list=products.filter(p=>wishes.includes(p.id));
+ if(!list.length){notify("Your wishlist is empty!");return}
+ document.getElementById("productDetails").innerHTML="<h3>❤️ My Wishlist</h3>"+list.map(p=>`
+ <div class="cartrow"><img src="${p.imgs[0]}"><div class="cartdetail"><b>${p.name}</b><p>${money(p.price)}</p><button class="add" onclick="addCart(${p.id})">Add to Cart</button><button class="view" onclick="toggleWish(${p.id});wishlistPage()">Remove</button></div></div>`).join("");
+ open("productModal");
+}
+function checkout(){
+ if(!cart.length)return;
+ close("cartModal");open("checkoutModal");
+}
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ let name=new FormData(this).get("name");
+ alert("Thank you "+name+"! Your demo order has been placed successfully.");
+ cart=[];persist();this.reset();close("checkoutModal");notify("Order placed successfully!");
+});
+render();counts();
+</script>
+</body>
+</html>
